@@ -51,5 +51,42 @@ TDMV_HWEC       = YES
 ```
 
 # Yate configuration
+/etc/yate/wpcard.conf
+```
+[general]
+[wanpipe1]
+type=E1
+siggroup=w1g1
+voicegroup=w1g2
+voicechans=1-15.17-31
+echocancel=yes
+dtmfdetect=yes
+```
+
+/etc/yate/ysigchan.conf
+```
+[general]
+debuglevel=10
+debuglevel_engine=10
+[trunk2]
+enable=yes
+type=isdn-pri-cpe
+sig=wanpipe1
+voice=wanpipe1
+switchtype=euro-isdn-e1
+strategy=increment
+format=ulaw
+print-layer2PDU=yes
+print-layer3PDU=yes
+debuglevel=10
+print-messages=yes
+print-frames=yes
+extended-debug=yes
+```
 
 # Starting and stopping
+To stop:
+`/etc/init.d/yate stop; wanrouter stop`
+
+To start:
+`modprobe wanpipe; modprobe wanec; modprobe af_wanpipe; wanrouter start; chown yate /dev/wan*; /etc/init.d/yate start`
