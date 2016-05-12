@@ -1,6 +1,6 @@
-Welcome to the sangoma-wanpipe-deb wiki!
+# Welcome to the sangoma-wanpipe-deb wiki!
 
-# Wanpipe configuration
+## Wanpipe configuration
 /etc/wanpipe/wanpipe1.conf
 ```
 [devices]
@@ -50,7 +50,7 @@ TDMV_ECHO_OFF   = NO
 TDMV_HWEC       = YES
 ```
 
-# Yate configuration
+## Yate configuration
 /etc/yate/wpcard.conf
 ```
 [general]
@@ -84,7 +84,7 @@ print-frames=yes
 extended-debug=yes
 ```
 
-# Starting and stopping
+## Starting and stopping
 To stop:
 `/etc/init.d/yate stop; wanrouter stop`
 
